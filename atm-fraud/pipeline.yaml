@@ -61,7 +61,11 @@
     auto.create: true
     table.name.format: fraud_transactions
     errors.deadletterqueue.context.headers.enable: true
-    errors.deadletterqueue.topic.name: postgres-request-sink-dead-letters
-    errors.deadletterqueue.topic.replication.factor: 1
     errors.tolerance: all
     pk.mode: record_value
+  to:
+    topics:
+      postgres-request-sink-dead-letters:
+        type: error
+        partitions_count: 1
+        replication_factor: 1
